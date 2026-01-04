@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dark Radar</title>
+  <link rel="stylesheet" href="popup.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="shortcut icon" href="icons/icon128.png" type="image/x-icon">
+</head>
+<body>
+  <div class="popup-container">
+    <!-- Header -->
+    <div class="popup-header">
+      <div class="header-content">
+        <div class="logo">
+          <span class="logo-icon">🔍</span>
+          <span class="logo-text">Dark Radar</span>
+        </div>
+        <div class="header-actions">
+          <button id="settings-btn" class="icon-btn" title="Settings">
+            <span>⚙️</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quick Stats -->
+    <div class="stats-section">
+      <div class="stat-card">
+        <div class="stat-icon">⚠️</div>
+        <div class="stat-content">
+          <div class="stat-value" id="current-patterns">0</div>
+          <div class="stat-label">Patterns Found</div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">🔗</div>
+        <div class="stat-content">
+          <div class="stat-value" id="total-links">0</div>
+          <div class="stat-label">Links Analyzed</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Current Page Analysis -->
+    <div class="section">
+      <div class="section-header">
+        <h3>Current Page</h3>
+        <span class="page-status" id="page-status">
+          <span class="status-dot status-scanning"></span>
+          Scanning...
+        </span>
+      </div>
+
+      <div id="current-page-list" class="pattern-list">
+        <!-- Dynamically populated -->
+      </div>
+
+      <div id="no-patterns" class="empty-state">
+        <div class="empty-icon">✅</div>
+        <div class="empty-text">No dark patterns detected on this page</div>
+      </div>
+    </div>
+
+    <!-- Protection Toggle -->
+    <div class="section">
+      <div class="toggle-card">
+        <div class="toggle-info">
+          <div class="toggle-title">Real-time Protection</div>
+          <div class="toggle-subtitle">Scan and highlight suspicious elements</div>
+        </div>
+        <label class="toggle-switch">
+          <input type="checkbox" id="protection-toggle" checked>
+          <span class="toggle-slider"></span>
+        </label>
+      </div>
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="section">
+      <div class="section-header">
+        <h3>Quick Actions</h3>
+      </div>
+      <div class="action-buttons">
+        <button id="open-sidebar-btn" class="action-btn">
+          <span class="btn-icon">📊</span>
+          <span class="btn-text">View Details</span>
+        </button>
+        <button id="refresh-scan-btn" class="action-btn">
+          <span class="btn-icon">🔄</span>
+          <span class="btn-text">Refresh Scan</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Global Stats Preview -->
+    <div class="section stats-preview">
+      <div class="section-header">
+        <h3>Overall Statistics</h3>
+      </div>
+      <div class="mini-stats">
+        <div class="mini-stat">
+          <div class="mini-stat-label">Total Detections</div>
+          <div class="mini-stat-value" id="total-detections">0</div>
+        </div>
+        <div class="mini-stat">
+          <div class="mini-stat-label">Masked Links</div>
+          <div class="mini-stat-value" id="masked-links">0</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="popup-footer">
+      <div class="footer-social">
+        <div class="footer-title">Connect with us</div>
+        <div class="social-links">
+          <a href="https://x.com/dakidarts" target="_blank" title="X (Twitter)"><i class="fab fa-x-twitter"></i></a>
+          <a href="https://instagram.com/dakidarts" target="_blank" title="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="https://youtube.com/@dakidarts" target="_blank" title="YouTube"><i class="fab fa-youtube"></i></a>
+          <a href="https://github.com/dakidarts" target="_blank" title="GitHub"><i class="fab fa-github"></i></a>
+          <a href="https://dakidarts.com" target="_blank" title="Website"><i class="fas fa-globe"></i></a>
+        </div>
+      </div>
+      <div class="footer-support">
+        <a href="https://buymeacoffee.com/dakidarts" target="_blank" class="support-btn">
+          <i class="fas fa-coffee"></i> Support Dark Radar
+        </a>
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/dakidarts/dark-radar" target="_blank" id="learn-more">GitHub</a>
+        <span class="separator">•</span>
+        <a href="https://github.com/dakidarts/dark-radar/issues" target="_blank" id="report-issue">Report Issue</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

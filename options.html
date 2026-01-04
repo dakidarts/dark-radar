@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dark Radar Settings</title>
+  <link rel="stylesheet" href="options.css">
+  <link rel="shortcut icon" href="icons/icon128.png" type="image/x-icon">
+</head>
+<body>
+  <div class="options-container">
+    <header class="options-header">
+      <h1>🔍 Dark Radar Settings</h1>
+      <p>Configure your dark pattern detection preferences</p>
+    </header>
+
+    <main class="options-content">
+      <!-- Protection Settings -->
+      <section class="settings-section">
+        <h2>Protection Settings</h2>
+        
+        <div class="setting-item">
+          <div class="setting-header">
+            <label for="enable-protection">Enable Real-time Protection</label>
+            <input type="checkbox" id="enable-protection" checked>
+          </div>
+          <p class="setting-description">Continuously scan pages for dark patterns and suspicious links</p>
+        </div>
+
+        <div class="setting-item">
+          <div class="setting-header">
+            <label for="show-labels">Show Visual Badges</label>
+            <input type="checkbox" id="show-labels" checked>
+          </div>
+          <p class="setting-description">Display badges on detected dark patterns</p>
+        </div>
+
+        <div class="setting-item">
+          <div class="setting-header">
+            <label for="show-notifications">Show Notifications</label>
+            <input type="checkbox" id="show-notifications" checked>
+          </div>
+          <p class="setting-description">Display browser notifications for critical threats</p>
+        </div>
+      </section>
+
+      <!-- Scan Settings -->
+      <section class="settings-section">
+        <h2>Scan Settings</h2>
+        
+        <div class="setting-item">
+          <label for="scan-interval">Scan Interval (seconds)</label>
+          <input type="number" id="scan-interval" min="1" max="60" value="5">
+          <p class="setting-description">How often to scan the page for new patterns</p>
+        </div>
+      </section>
+
+      <!-- Pattern Detection -->
+      <section class="settings-section">
+        <h2>Pattern Detection</h2>
+        
+        <div class="setting-item">
+          <div class="setting-header">
+            <label for="detect-countdown">Fake Countdowns</label>
+            <input type="checkbox" id="detect-countdown" checked>
+          </div>
+        </div>
+
+        <div class="setting-item">
+          <div class="setting-header">
+            <label for="detect-urgency">Forced Urgency</label>
+            <input type="checkbox" id="detect-urgency" checked>
+          </div>
+        </div>
+
+        <div class="setting-item">
+          <div class="setting-header">
+            <label for="detect-unsubscribe">Hidden Unsubscribe</label>
+            <input type="checkbox" id="detect-unsubscribe" checked>
+          </div>
+        </div>
+
+        <div class="setting-item">
+          <div class="setting-header">
+            <label for="detect-misleading">Misleading Buttons</label>
+            <input type="checkbox" id="detect-misleading" checked>
+          </div>
+        </div>
+
+        <div class="setting-item">
+          <div class="setting-header">
+            <label for="detect-preselected">Pre-selected Options</label>
+            <input type="checkbox" id="detect-preselected" checked>
+          </div>
+        </div>
+
+        <div class="setting-item">
+          <div class="setting-header">
+            <label for="detect-costs">Hidden Costs</label>
+            <input type="checkbox" id="detect-costs" checked>
+          </div>
+        </div>
+      </section>
+
+      <!-- Link Analysis -->
+      <section class="settings-section">
+        <h2>Link Analysis</h2>
+        
+        <div class="setting-item">
+          <div class="setting-header">
+            <label for="enable-link-hover">Enable Link Hover Analysis</label>
+            <input type="checkbox" id="enable-link-hover" checked>
+          </div>
+          <p class="setting-description">Show detailed analysis tooltip when hovering over links</p>
+        </div>
+      </section>
+
+      <!-- Data Management -->
+      <section class="settings-section">
+        <h2>Data Management</h2>
+        
+        <button id="clear-data-btn" class="danger-btn">Clear All Data</button>
+        <p class="setting-description">Remove all detection history and statistics</p>
+      </section>
+    </main>
+
+    <footer class="options-footer">
+      <p id="save-status" class="save-status"></p>
+    </footer>
+  </div>
+
+  <script src="options.js"></script>
+</body>
+</html>

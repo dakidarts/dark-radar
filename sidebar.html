@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dark Radar - Detailed Analysis</title>
+  <link rel="stylesheet" href="sidebar.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="shortcut icon" href="icons/icon128.png" type="image/x-icon">
+</head>
+<body>
+  <div class="sidebar-container">
+    <!-- Header -->
+    <div class="sidebar-header">
+      <div class="header-top">
+        <h1 class="sidebar-title">
+          <span class="title-icon">🔍</span>
+          Dark Radar
+        </h1>
+        <button id="refresh-sidebar" class="icon-btn" title="Refresh">
+          <span>🔄</span>
+        </button>
+      </div>
+      <p class="sidebar-description">Detect manipulative UI dark patterns and reveal masked links in real-time.</p>
+      <div class="header-tabs">
+        <button class="tab-btn active" data-tab="current">Current Page</button>
+        <button class="tab-btn" data-tab="history">History</button>
+        <button class="tab-btn" data-tab="stats">Statistics</button>
+      </div>
+    </div>
+
+    <!-- Current Page Tab -->
+    <div class="tab-content active" id="current-tab">
+      <div class="content-section">
+        <div class="section-title">
+          <span class="title-icon">📍</span>
+          Page Information
+        </div>
+        <div class="info-card">
+          <div class="info-row">
+            <span class="info-label">URL:</span>
+            <span class="info-value" id="current-url">Loading...</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">Status:</span>
+            <span class="info-value" id="scan-status">
+              <span class="status-badge status-scanning">Scanning</span>
+            </span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">Detections:</span>
+            <span class="info-value" id="detection-count">0</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="content-section">
+        <div class="section-title">
+          <span class="title-icon">⚠️</span>
+          Detected Patterns
+        </div>
+        <div id="patterns-container">
+          <!-- Dynamically populated -->
+        </div>
+        <div id="no-patterns-sidebar" class="empty-state">
+          <div class="empty-icon">✅</div>
+          <p>No dark patterns detected</p>
+          <small>This page appears to be clean</small>
+        </div>
+      </div>
+
+      <div class="content-section">
+        <div class="section-title">
+          <span class="title-icon">🔗</span>
+          Link Analysis
+        </div>
+        <div class="link-stats">
+          <div class="link-stat-item">
+            <div class="link-stat-value" id="total-links-count">0</div>
+            <div class="link-stat-label">Total Links</div>
+          </div>
+          <div class="link-stat-item">
+            <div class="link-stat-value" id="masked-links-count">0</div>
+            <div class="link-stat-label">Masked</div>
+          </div>
+          <div class="link-stat-item">
+            <div class="link-stat-value" id="tracking-links-count">0</div>
+            <div class="link-stat-label">With Tracking</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- History Tab -->
+    <div class="tab-content" id="history-tab">
+      <div class="content-section">
+        <div class="section-title">
+          <span class="title-icon">📜</span>
+          Recent Detections
+        </div>
+        <div id="history-list">
+          <!-- Dynamically populated -->
+        </div>
+        <div id="no-history" class="empty-state">
+          <div class="empty-icon">📭</div>
+          <p>No detection history yet</p>
+          <small>Browse the web and Dark Radar will track suspicious patterns</small>
+        </div>
+      </div>
+
+      <div class="content-section">
+        <button id="clear-history-btn" class="danger-btn">
+          <span>🗑️</span> Clear History
+        </button>
+      </div>
+    </div>
+
+    <!-- Statistics Tab -->
+    <div class="tab-content" id="stats-tab">
+      <div class="content-section">
+        <div class="section-title">
+          <span class="title-icon">📊</span>
+          Overall Statistics
+        </div>
+        <div class="stats-grid">
+          <div class="stat-box">
+            <div class="stat-box-value" id="global-detections">0</div>
+            <div class="stat-box-label">Total Detections</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-box-value" id="global-links">0</div>
+            <div class="stat-box-label">Links Analyzed</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-box-value" id="global-masked">0</div>
+            <div class="stat-box-label">Masked Links</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="content-section">
+        <div class="section-title">
+          <span class="title-icon">🎯</span>
+          Top Pattern Types
+        </div>
+        <div id="top-patterns-list">
+          <!-- Dynamically populated -->
+        </div>
+      </div>
+
+      <div class="content-section">
+        <div class="section-title">
+          <span class="title-icon">🌐</span>
+          Top Domains
+        </div>
+        <div id="top-domains-list">
+          <!-- Dynamically populated -->
+        </div>
+      </div>
+
+      <div class="content-section">
+        <button id="reset-stats-btn" class="danger-btn">
+          <span>🔄</span> Reset All Statistics
+        </button>
+      </div>
+    </div>
+
+    <!-- Footer Actions -->
+    <div class="sidebar-footer">
+      <div class="footer-social">
+        <div class="footer-title">Connect with us</div>
+        <div class="social-links">
+          <a href="https://x.com/dakidarts" target="_blank" title="X (Twitter)"><i class="fab fa-x-twitter"></i></a>
+          <a href="https://instagram.com/dakidarts" target="_blank" title="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="https://youtube.com/@dakidarts" target="_blank" title="YouTube"><i class="fab fa-youtube"></i></a>
+          <a href="https://github.com/dakidarts" target="_blank" title="GitHub"><i class="fab fa-github"></i></a>
+          <a href="https://dakidarts.com" target="_blank" title="Website"><i class="fas fa-globe"></i></a>
+        </div>
+      </div>
+      <div class="footer-support">
+        <a href="https://buymeacoffee.com/dakidarts" target="_blank" class="support-btn">
+          <i class="fas fa-coffee"></i> Support Dark Radar
+        </a>
+      </div>
+      <div class="footer-actions">
+        <button id="export-report-btn" class="footer-btn">
+          <span>📄</span> Export Report
+        </button>
+        <button id="settings-sidebar-btn" class="footer-btn">
+          <span>⚙️</span> Settings
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="sidebar.js"></script>
+</body>
+</html>
